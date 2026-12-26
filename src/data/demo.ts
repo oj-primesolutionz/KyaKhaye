@@ -1,5 +1,5 @@
 /*
- * Demo dataset — HealthCatalog Phase 1 (frontend only)
+ * Demo dataset — KyaKhaye Phase 1 (frontend only)
  * ---------------------------------------------------
  * All records below are clearly labelled demonstration/fictional data.
  * They do not represent real-world products, and no nutrition values
@@ -199,7 +199,7 @@ export const DEMO_PRODUCTS: Product[] = [
     ingredients:
       'Carbonated water, sugar, caramel colour, phosphoric acid, natural flavour, caffeine.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-30),
   },
   {
@@ -241,7 +241,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Reconstituted orange juice (from concentrate), ascorbic acid (vitamin C).',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-25),
   },
   {
@@ -283,7 +283,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Carbonated mineral water.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-40),
   },
   {
@@ -325,7 +325,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Water, sugar, tea extract, citric acid, natural flavour, caramel colour.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-28),
   },
   {
@@ -367,7 +367,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Carbonated water, sucrose, glucose, caffeine, taurine, B-vitamins, citric acid.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-22),
   },
 
@@ -412,7 +412,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Potatoes, vegetable oil, salt, maltodextrin, onion powder, garlic powder.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-35),
   },
   {
@@ -454,7 +454,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Wheat flour, sugar, vegetable oil, chocolate chips, cocoa powder, raising agent, salt.',
     allergens: ['Gluten', 'Milk', 'Soya'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-32),
   },
   {
@@ -496,7 +496,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Rice flour, vegetable oil, salt, sugar.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-40),
   },
   {
@@ -538,7 +538,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Rolled oats, honey, brown sugar, vegetable oil, almonds, salt.',
     allergens: ['Tree nuts', 'Gluten'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-30),
   },
 
@@ -583,7 +583,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Corn, sugar, malt flavouring, salt, vitamins and minerals.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-38),
   },
   {
@@ -625,7 +625,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Rolled oats, honey, sugar, vegetable oil, salt.',
     allergens: ['Gluten'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-34),
   },
 
@@ -670,7 +670,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Milk, sugar, strawberry puree, milk solids, cultures, natural flavour.',
     allergens: ['Milk'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-36),
   },
   {
@@ -712,7 +712,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Milk, live yoghurt cultures.',
     allergens: ['Milk'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-42),
   },
   {
@@ -754,7 +754,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Cheese (milk, cultures, enzymes), milk, whey, emulsifying salts, salt.',
     allergens: ['Milk'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-30),
   },
   {
@@ -796,7 +796,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Milk, sugar, cocoa powder, stabiliser, flavour.',
     allergens: ['Milk'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-20),
   },
 
@@ -841,7 +841,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Tomato concentrate, sugar, vinegar, salt, spices.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-38),
   },
   {
@@ -883,7 +883,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Roasted peanuts, sugar, vegetable oil, salt.',
     allergens: ['Peanuts'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-40),
   },
   {
@@ -925,7 +925,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Vegetable oil, egg yolk, vinegar, sugar, salt, mustard.',
     allergens: ['Egg'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-32),
   },
   {
@@ -967,7 +967,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Tomato concentrate, sugar, vinegar, molasses, salt, spices, smoke flavour.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-28),
   },
 
@@ -1012,7 +1012,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Wheat flour, palm oil, salt, seasoning (sugar, flavour enhancers, spices).',
     allergens: ['Gluten', 'Soya'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-44),
   },
   {
@@ -1054,7 +1054,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Wheat flour, water, mozzarella cheese, tomato puree, vegetable oil, yeast, salt.',
     allergens: ['Gluten', 'Milk'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-38),
   },
   {
@@ -1096,7 +1096,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Chicken, water, tomato puree, coconut milk, onion, spices, salt.',
     allergens: [],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-34),
   },
   {
@@ -1138,7 +1138,7 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     ingredients: 'Beef, bun (wheat flour, water, yeast, salt), seasoning, vegetable oil.',
     allergens: ['Gluten'],
-    source: 'HealthCatalog demo dataset',
+    source: 'KyaKhaye demo dataset',
     lastVerified: iso(-30),
   },
 ]

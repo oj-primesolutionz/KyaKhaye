@@ -3,7 +3,7 @@ import type { Product, Severity } from '@/types'
 /*
  * Health Assessment Engine (Phase 1 — demonstration layer)
  * -------------------------------------------------------
- * All thresholds below are DEMONSTRATION thresholds for the HealthCatalog
+ * All thresholds below are DEMONSTRATION thresholds for the KyaKhaye
  * demo dataset. They are inspired by the structure of the WHO South-East
  * Asia Region (SEAR) Nutrient Profile Model and WHO adult dietary
  * references, but they are NOT authoritative WHO limits. They are labelled
@@ -251,8 +251,8 @@ export function assessProduct(product: Product): ProductAssessment {
           : 'Total sugars shown per serving (free/added sugar breakdown unavailable — not a free-sugar assessment). Daily reference: ') +
       `${DAILY_REFERENCES.freeSugar.amount}${DAILY_REFERENCES.freeSugar.unit} per day. ` +
       sugarNote +
-      ' Source: HealthCatalog demonstration rule set (inspired by WHO SEAR Nutrient Profile Model structure).',
-    source: 'HealthCatalog demonstration rules',
+      ' Source: KyaKhaye demonstration rule set (inspired by WHO SEAR Nutrient Profile Model structure).',
+    source: 'KyaKhaye demonstration rules',
     dataAvailable: sugarDataAvailable,
     basis: sugarBasis,
   })
@@ -277,8 +277,8 @@ export function assessProduct(product: Product): ProductAssessment {
     explanation:
       'Sodium assessed per serving against demonstration category thresholds (mg per 100 g/ml). Daily reference: ' +
       `${DAILY_REFERENCES.sodium.amount}${DAILY_REFERENCES.sodium.unit} per day for adults. ` +
-      'Source: HealthCatalog demonstration rules (WHO adult sodium reference: <2,000 mg/day).',
-    source: 'HealthCatalog demonstration rules',
+      'Source: KyaKhaye demonstration rules (WHO adult sodium reference: <2,000 mg/day).',
+    source: 'KyaKhaye demonstration rules',
     dataAvailable: sodiumDataAvailable,
     basis: 'sodium',
   })
@@ -303,8 +303,8 @@ export function assessProduct(product: Product): ProductAssessment {
     explanation:
       'Salt assessed per serving against demonstration category thresholds (g per 100 g/ml). Daily reference: ' +
       `${DAILY_REFERENCES.salt.amount}${DAILY_REFERENCES.salt.unit} per day for adults. ` +
-      'Source: HealthCatalog demonstration rules (WHO adult salt reference: <5 g/day).',
-    source: 'HealthCatalog demonstration rules',
+      'Source: KyaKhaye demonstration rules (WHO adult salt reference: <5 g/day).',
+    source: 'KyaKhaye demonstration rules',
     dataAvailable: saltDataAvailable,
     basis: 'salt',
   })

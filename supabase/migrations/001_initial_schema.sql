@@ -1,4 +1,4 @@
--- HealthCatalog Phase 2: Initial database schema
+-- KyaKhaye Phase 2: Initial database schema
 -- Supabase PostgreSQL
 -- Run this migration in the Supabase SQL Editor
 

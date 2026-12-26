@@ -37,10 +37,12 @@ export function Navbar({ cartCount = 0 }: NavbarProps = {}) {
             to="/"
             className="flex items-center gap-2 font-bold text-xl tracking-tight text-primary"
           >
-            <span className="rounded-md bg-primary p-1 text-primary-foreground">
-              HC
-            </span>
-            <span className="font-serif">HealthCatalog</span>
+            <img
+              src="/logo.png"
+              alt="HC"
+              className="h-8 w-8 rounded-md object-contain"
+            />
+            <span className="font-serif">KyaKhaye</span>
           </Link>
 
           <div className="flex items-center gap-2">
@@ -118,7 +120,7 @@ export function Navbar({ cartCount = 0 }: NavbarProps = {}) {
             to="/"
             className="font-bold text-xl tracking-tight text-primary"
           >
-            HealthCatalog
+            KyaKhaye
           </Link>
           <button
             onClick={() => setOpen(false)}

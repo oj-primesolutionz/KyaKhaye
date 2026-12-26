@@ -2,10 +2,10 @@ import { test, expect } from '@playwright/test'
 
 test.use({ baseURL: 'http://localhost:5187' })
 
-test.describe('HealthCatalog E2E', () => {
+test.describe('KyaKhaye E2E', () => {
   test('homepage loads and shows hero section', async ({ page }) => {
     await page.goto('/')
-    await expect(page).toHaveTitle(/HealthCatalog/)
+    await expect(page).toHaveTitle(/KyaKhaye/)
     await expect(page.getByRole('heading', { name: 'Know what you eat.' })).toBeVisible()
   })
 

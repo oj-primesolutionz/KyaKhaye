@@ -11,12 +11,12 @@ export function Login() {
     <PageContainer>
       <PageHeader
         title="Sign in"
-        description="Sign in to your HealthCatalog account to manage products."
+        description="Sign in to your KyaKhaye account to manage products."
       />
       <div className="mt-8 max-w-md mx-auto">
         <AuthForm mode="signin" />
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          New to HealthCatalog?{' '}
+          New to KyaKhaye?{' '}
           <Link to="/auth/signup" className="text-primary hover:underline">
             Create an account
           </Link>

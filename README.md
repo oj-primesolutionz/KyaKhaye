@@ -1,8 +1,8 @@
-# HealthCatalog
+# KyaKhaye
 
 A searchable catalogue of packaged food and beverage products with transparent nutrition information and sugar/sodium health-assessment indicators.
 
-> **Working name:** HealthCatalog  
+> **Working name:** KyaKhaye  
 > **Status:** Phase 1 (frontend) complete. Phase 2 (Supabase backend) complete — schema, migrations, Supabase client, async DataStore, lazy store selection via `VITE_USE_DEMO_DATA` ENV variable implemented. Phase 3-4 in progress — auth, admin dashboard, storage, testing, deployment prep.
 
 ## Tech stack
