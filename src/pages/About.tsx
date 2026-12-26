@@ -14,7 +14,7 @@ export function About() {
   return (
     <PageContainer>
       <PageHeader
-        title="About HealthCatalog"
+        title="About KyaKhaye"
         description="Transparency in packaged food and beverage nutrition."
       />
 
@@ -24,7 +24,7 @@ export function About() {
         <section>
           <SectionTitle>What we do</SectionTitle>
           <p className="text-muted-foreground max-w-2xl">
-            HealthCatalog is a searchable catalogue of packaged food and
+            KyaKhaye is a searchable catalogue of packaged food and
             beverage products. We provide transparent nutrition information,
             ingredient lists, and sugar/sodium health-assessment indicators
             to help you make informed choices about what you eat.

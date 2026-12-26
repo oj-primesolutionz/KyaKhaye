@@ -11,7 +11,7 @@ export function Signup() {
     <PageContainer>
       <PageHeader
         title="Create account"
-        description="Join HealthCatalog to add and edit products in the catalogue."
+        description="Join KyaKhaye to add and edit products in the catalogue."
       />
       <div className="mt-8 max-w-md mx-auto">
         <AuthForm mode="signup" />

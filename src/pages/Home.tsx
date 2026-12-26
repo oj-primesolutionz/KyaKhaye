@@ -22,7 +22,7 @@ export function Home() {
   return (
     <PageContainer>
       <PageHeader
-        title="HealthCatalog"
+        title="KyaKhaye"
         description="Know what you eat. A searchable catalogue of packaged foods and beverages with transparent nutrition and health-assessment information."
         action={
           <Link to="/products">

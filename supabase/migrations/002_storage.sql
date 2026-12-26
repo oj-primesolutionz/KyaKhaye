@@ -1,4 +1,4 @@
--- HealthCatalog Phase 2: Supabase Storage for product images
+-- KyaKhaye Phase 2: Supabase Storage for product images
 -- Run this migration in the Supabase SQL Editor
 -- Also create a public bucket named "product-images" in the Supabase Dashboard (Storage section)
 -- or via the Storage API after running this migration.

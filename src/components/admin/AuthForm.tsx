@@ -57,7 +57,7 @@ export function AuthForm({ mode, onSwitch }: AuthFormProps) {
         <CardDescription>
           {mode === 'signin'
             ? 'Welcome back. Sign in to manage the product catalogue.'
-            : 'Join HealthCatalog to add and edit products.'}
+            : 'Join KyaKhaye to add and edit products.'}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
