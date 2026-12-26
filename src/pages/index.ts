@@ -1,0 +1,8 @@
+export { Home } from './Home'
+export { ProductsPage } from './Products'
+export { ProductDetail } from './ProductDetail'
+export { CategoriesPage } from './Categories'
+export { CategoryPage } from './Category'
+export { BrandsPage } from './Brands'
+export { BrandPage } from './Brand'
+export { About } from './About'
