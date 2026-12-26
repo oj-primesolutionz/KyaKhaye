@@ -7,53 +7,40 @@
 -- Storage bucket policies
 -- ============================================
 
--- Enable storage
--- (Buckets are created via the Supabase Dashboard or Storage API, not SQL)
+-- Supabase Storage buckets and policies cannot be created via raw SQL on
+-- storage.objects (that table is owned by Supabase's internal role, not
+-- by the SQL Editor role — CREATE POLICY on it raises 42501).
+--
+-- Do the following in the Supabase Dashboard instead:
+--
+-- 1. Storage > Buckets > New bucket:
+--    • Name: product-images
+--    • Public bucket: YES (enable public read access)
+-- 2. Storage > Buckets > product-images > Policies > New policy:
+--    • "Public read access to product images"
+--      - For: SELECT
+--      - Target: bucket_id = 'product-images'
+--      - Check: (none)
+--    • "Admins can upload product images"
+--      - For: INSERT
+--      - Target: bucket_id = 'product-images'
+--      - Check: auth.role() = 'authenticated'
+--    • "Admins can update product images"
+--      - For: UPDATE
+--      - Target: bucket_id = 'product-images'
+--      - Check: auth.role() = 'authenticated'
+--    • "Admins can delete product images"
+--      - For: DELETE
+--      - Target: bucket_id = 'product-images'
+--      - Check: auth.role() = 'authenticated'
+--
+-- Note: admin write policies above reference user_profiles.role = 'admin',
+-- so ensure at least one admin profile exists in user_profiles before
+-- relying on them.
 
--- Public read access to product images bucket
--- Run this in the Supabase SQL Editor after creating the "product-images" bucket:
+-- Buckets are created via the Supabase Dashboard or Storage API, not SQL.
+-- The SQL below is intentionally not executed; keep as documentation.
 -- insert into storage.buckets (id, name, public) values ('product-images', 'product-images', true);
-
--- Allow public read access to product images
-create policy if not exists "Public read access to product images"
-on storage.objects for select
-using ( bucket_id = 'product-images' );
-
--- Allow authenticated admins to upload product images
-create policy if not exists "Admins can upload product images"
-on storage.objects for insert
-with check (
-  bucket_id = 'product-images'
-  and auth.role() = 'authenticated'
-  and exists (
-    select 1 from user_profiles up
-    where up.id = auth.uid() and up.role = 'admin'
-  )
-);
-
--- Allow authenticated admins to update product images
-create policy if not exists "Admins can update product images"
-on storage.objects for update
-using (
-  bucket_id = 'product-images'
-  and auth.role() = 'authenticated'
-  and exists (
-    select 1 from user_profiles up
-    where up.id = auth.uid() and up.role = 'admin'
-  )
-);
-
--- Allow authenticated admins to delete product images
-create policy if not exists "Admins can delete product images"
-on storage.objects for delete
-using (
-  bucket_id = 'product-images'
-  and auth.role() = 'authenticated'
-  and exists (
-    select 1 from user_profiles up
-    where up.id = auth.uid() and up.role = 'admin'
-  )
-);
 
 comment on table storage.objects is 'Product images stored in Supabase Storage.';
 comment on column storage.objects.bucket_id is 'References the product-images bucket.';

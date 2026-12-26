@@ -333,6 +333,23 @@ create policy "Admins can manage health_rules" on health_rules for all using (
 );
 
 -- ============================================
+-- Table privileges for the Supabase anon role
+-- ============================================
+-- The frontend reads catalogue data via the anon role. RLS policies above
+-- allow public read, but table-level SELECT privileges must also be granted.
+grant select on brands to anon;
+grant select on categories to anon;
+grant select on products to anon;
+grant select on nutrition_facts to anon;
+grant select on ingredients to anon;
+grant select on product_ingredients to anon;
+grant select on allergens to anon;
+grant select on product_allergens to anon;
+grant select on product_sources to anon;
+grant select on health_rules to anon;
+grant select on user_profiles to anon;
+
+-- ============================================
 -- 15. Updated-at triggers
 -- ============================================
 -- Helper function to auto-update updated_at columns
