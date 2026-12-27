@@ -1,3 +1,4 @@
+
 import { Link, useLoaderData } from 'react-router-dom'
 import { ChevronRight, Flame, Droplets, ShoppingBag, Truck } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -178,10 +179,10 @@ function ScrollSection({
   children: React.ReactNode
 }) {
   return (
-    <section className="space-y-4">
+    <section className="w-full space-y-4">
       <SectionTitle>{title}</SectionTitle>
-      <div className="no-scrollbar overflow-x-auto scroll-snap-x pb-6">
-        <div className="flex w-full flex-nowrap gap-4 snap-start">
+      <div className="no-scrollbar w-full overflow-x-auto scroll-snap-x pb-6">
+        <div className="flex w-full flex-nowrap items-stretch gap-4 snap-start">
           {children}
         </div>
       </div>
@@ -193,7 +194,7 @@ function CategoryLink({ category }: { category: Category }) {
   return (
     <Link
       to={`/categories/${category.slug}`}
-      className="snap-start shrink-0 min-w-[160px] rounded-xl border bg-card p-4 text-center hover:bg-accent/50 transition-colors"
+      className="snap-start flex-1 min-w-[160px] rounded-xl border bg-card p-4 text-center hover:bg-accent/50 transition-colors"
     >
       <div className="mx-auto rounded-lg bg-secondary p-2 text-muted-foreground mb-2">
         {category.name.charAt(0)}
@@ -210,7 +211,7 @@ function BrandLink({ brand }: { brand: Brand }) {
   return (
     <Link
       to={`/brands/${brand.slug}`}
-      className="snap-start shrink-0 min-w-[160px] rounded-xl border bg-card p-4 text-center hover:bg-accent/50 transition-colors"
+      className="snap-start flex-1 min-w-[160px] rounded-xl border bg-card p-4 text-center hover:bg-accent/50 transition-colors"
     >
       <div className="mx-auto rounded-md bg-primary p-2 text-primary-foreground mb-2">
         {brand.name.charAt(0)}
@@ -227,7 +228,7 @@ function ViewAllCard({ href, label }: { href: string; label: string }) {
   return (
     <Link
       to={href}
-      className="snap-start shrink-0 min-w-[160px] rounded-xl border bg-card p-4 text-center hover:bg-accent/50 transition-colors"
+      className="snap-start flex-1 min-w-[160px] rounded-xl border bg-card p-4 text-center hover:bg-accent/50 transition-colors"
     >
       <div className="mx-auto rounded-lg bg-secondary p-2 text-muted-foreground mb-2">
         <ChevronRight className="w-5 h-5" />
