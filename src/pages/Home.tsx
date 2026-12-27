@@ -71,34 +71,7 @@ export function Home() {
       )}
 
       <div className="space-y-12">
-        {/* Quick stats / callouts */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard
-            icon={Flame}
-            label="High sugar"
-            count={highSugar.length}
-            to="/products?sugarLevel=high"
-          />
-          <StatCard
-            icon={Droplets}
-            label="High sodium"
-            count={highSodium.length}
-            to="/products?sodiumLevel=high"
-          />
-          <StatCard
-            icon={ShoppingBag}
-            label="Total products"
-            count={featured.length + recentlyAdded.length}
-            to="/products"
-          />
-          <StatCard
-            icon={Truck}
-            label="Demo dataset"
-            count={1}
-            to="/about"
-          />
-        </div>
-
+        
         {/* Quick access flags */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <QuickAccessCard
