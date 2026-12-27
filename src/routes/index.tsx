@@ -72,13 +72,54 @@ export const rootLoader = async () => {
 
 export const homeLoader = async () => {
   const ds = await resolveDataStore()
-  const [featured, recentlyAdded, highSugar, highSodium] = await Promise.all([
-    ds.getFeaturedProducts(),
-    ds.getRecentlyAdded(6),
-    ds.getHighSugarProducts(),
-    ds.getHighSodiumProducts(),
-  ])
-  return { featured, recentlyAdded, highSugar, highSodium }
+  const [featured, recentlyAdded, highSugar, highSodium, categories, brands, allProducts] =
+    await Promise.all([
+      ds.getFeaturedProducts(),
+      ds.getRecentlyAdded(6),
+      ds.getHighSugarProducts(),
+      ds.getHighSodiumProducts(),
+      ds.getCategories(),
+      ds.getBrands(),
+      ds.getProducts(),
+    ])
+
+  /* ----------------------------------------------------------------
+   * Tally the real product count per category / brand from the actual
+   * products in the database. The stored `productCount` field on
+   * categories / brands can go stale (it is hard-coded to 0 in the
+   * Supabase store), and the per-slug filtered getters are unreliable,
+   * so we derive the count from the products themselves. Then keep only
+   * the top 5 by count so the home carousels surface the most relevant
+   * categories and brands.
+   * ---------------------------------------------------------------- */
+
+  const categoryCounts = new Map<string, number>()
+  for (const p of allProducts) {
+    categoryCounts.set(p.categorySlug, (categoryCounts.get(p.categorySlug) ?? 0) + 1)
+  }
+  const brandCounts = new Map<string, number>()
+  for (const p of allProducts) {
+    brandCounts.set(p.brandSlug, (brandCounts.get(p.brandSlug) ?? 0) + 1)
+  }
+
+  const topCategories = categories
+    .map((c) => ({ ...c, productCount: categoryCounts.get(c.slug) ?? 0 }))
+    .sort((a, b) => b.productCount - a.productCount)
+    .slice(0, 5)
+
+  const topBrands = brands
+    .map((b) => ({ ...b, productCount: brandCounts.get(b.slug) ?? 0 }))
+    .sort((a, b) => b.productCount - a.productCount)
+    .slice(0, 5)
+
+  return {
+    featured,
+    recentlyAdded,
+    highSugar,
+    highSodium,
+    categories: topCategories,
+    brands: topBrands,
+  }
 }
 
 export const productsLoader = async () => {

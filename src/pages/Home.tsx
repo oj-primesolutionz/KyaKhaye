@@ -1,22 +1,23 @@
-import { Link } from 'react-router-dom'
-import { Flame, Droplets, ShoppingBag, Truck } from 'lucide-react'
-import { useLoaderData } from 'react-router-dom'
+import { Link, useLoaderData } from 'react-router-dom'
+import { ChevronRight, Flame, Droplets, ShoppingBag, Truck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PageHeader, PageContainer, Grid, SectionTitle } from '@/components/layout'
 import { ProductCard } from '@/components/products/ProductCard'
 import { EmptyState } from '@/components/products/EmptyState'
 import { Button } from '@/components/ui/button'
-import type { Product } from '@/types'
+import type { Product, Brand, Category } from '@/types'
 
 type HomeLoaderData = {
   featured: Product[]
   recentlyAdded: Product[]
   highSugar: Product[]
   highSodium: Product[]
+  categories: Category[]
+  brands: Brand[]
 }
 
 export function Home() {
-  const { featured, recentlyAdded, highSugar, highSodium } =
+  const { featured, recentlyAdded, highSugar, highSodium, categories, brands } =
     useLoaderData<HomeLoaderData>()
 
   return (
@@ -30,6 +31,43 @@ export function Home() {
           </Link>
         }
       />
+
+      {/* Hero - full width */}
+      <section
+        className="bg-primary px-4 lg:px-8 py-8 lg:py-12 text-primary-foreground mb-12 -mx-4 lg:-mx-8"
+      >
+        <h2 className="text-2xl font-semibold tracking-tight lg:text-3xl mb-3">
+          Know what's really in your food
+        </h2>
+        <p className="text-sm lg:text-base max-w-lg mb-6 opacity-90">
+          KyaKhaye helps you make informed choices with transparent nutrition
+          facts, sugar and sodium flags, and simple health assessments for
+          everyday packaged products.
+        </p>
+        <Link to="/products">
+          <Button variant="secondary">Explore products</Button>
+        </Link>
+      </section>
+
+      {/* Categories carousel */}
+      {categories.length > 0 && (
+        <ScrollSection title="Categories">
+          {categories.map((c) => (
+            <CategoryLink key={c.id} category={c} />
+          ))}
+          <ViewAllCard href="/categories" label="categories" />
+        </ScrollSection>
+      )}
+
+      {/* Brands carousel */}
+      {brands.length > 0 && (
+        <ScrollSection title="Brands">
+          {brands.map((b) => (
+            <BrandLink key={b.id} brand={b} />
+          ))}
+          <ViewAllCard href="/brands" label="brands" />
+        </ScrollSection>
+      )}
 
       <div className="space-y-12">
         {/* Quick stats / callouts */}
@@ -129,6 +167,78 @@ export function Home() {
     </PageContainer>
   )
 }
+
+/* ---------------------------------------------------------------- hero & carousels */
+
+function ScrollSection({
+  title,
+  children,
+}: {
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <section className="space-y-4">
+      <SectionTitle>{title}</SectionTitle>
+      <div className="no-scrollbar overflow-x-auto scroll-snap-x pb-6">
+        <div className="flex w-full flex-nowrap gap-4 snap-start">
+          {children}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function CategoryLink({ category }: { category: Category }) {
+  return (
+    <Link
+      to={`/categories/${category.slug}`}
+      className="snap-start shrink-0 min-w-[160px] rounded-xl border bg-card p-4 text-center hover:bg-accent/50 transition-colors"
+    >
+      <div className="mx-auto rounded-lg bg-secondary p-2 text-muted-foreground mb-2">
+        {category.name.charAt(0)}
+      </div>
+      <h3 className="font-semibold text-sm">{category.name}</h3>
+      <p className="text-xs text-muted-foreground mt-1">
+        {category.productCount} product{category.productCount !== 1 ? 's' : ''}
+      </p>
+    </Link>
+  )
+}
+
+function BrandLink({ brand }: { brand: Brand }) {
+  return (
+    <Link
+      to={`/brands/${brand.slug}`}
+      className="snap-start shrink-0 min-w-[160px] rounded-xl border bg-card p-4 text-center hover:bg-accent/50 transition-colors"
+    >
+      <div className="mx-auto rounded-md bg-primary p-2 text-primary-foreground mb-2">
+        {brand.name.charAt(0)}
+      </div>
+      <h3 className="font-semibold text-sm">{brand.name}</h3>
+      <p className="text-xs text-muted-foreground mt-1">
+        {brand.productCount} product{brand.productCount !== 1 ? 's' : ''}
+      </p>
+    </Link>
+  )
+}
+
+function ViewAllCard({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      to={href}
+      className="snap-start shrink-0 min-w-[160px] rounded-xl border bg-card p-4 text-center hover:bg-accent/50 transition-colors"
+    >
+      <div className="mx-auto rounded-lg bg-secondary p-2 text-muted-foreground mb-2">
+        <ChevronRight className="w-5 h-5" />
+      </div>
+      <h3 className="font-semibold text-sm">View all {label}</h3>
+      <p className="text-xs text-muted-foreground mt-1">Browse all {label}</p>
+    </Link>
+  )
+}
+
+/* ---------------------------------------------------------------- stat cards */
 
 function StatCard({
   icon: Icon,
